@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FieldFlow · Propuesta: Asignar técnico con disponibilidad</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../styles/propuestas-desktop.css">
+  </head>
+  <body>
+    <a href="../index.html" class="wf-index-link">Índice</a>
+    <div role="note" class="wf-proposal-note"><strong>Propuesta, no está en los issues.</strong> Evitar asignar a un técnico que ya tiene el día lleno o está lejos.</div>
+    <div class="pd-box-1">
+      <svg width="0" height="0" aria-hidden="true" class="pos-abs">
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-5-5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <path d="M20 12H5" />
+          <path d="M11 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M4 12.5l5 5L20 6.5" />
+        </symbol>
+      </svg>
+      <header class="pd-hdr-1">
+        <span class="pd-txt-1"><span class="pd-txt-2"></span>FieldFlow</span>
+        <nav aria-label="Secciones" class="pd-nav-1">
+          <a class="tab pd-lnk-1" href="01-despacho.html" aria-current="page">Despacho</a>
+          <a class="tab" href="../wireframes/admin/02-listado-ot.html">Órdenes</a>
+          <a class="tab" href="04-etiqueta-qr.html">Clientes y equipos</a>
+          <a class="tab" href="../wireframes/admin/11-tecnicos.html">Técnicos</a>
+        </nav>
+        <label class="pd-lbl-1">
+          <svg class="ico" aria-hidden="true"><use href="#i-search" /></svg>
+          <input type="search" placeholder="Buscar orden, cliente o equipo" aria-label="Buscar" class="pd-inp-1">
+        </label>
+      </header>
+      <main class="pd-main-2">
+        <div>
+          <a href="../wireframes/admin/03-nueva-ot-paso1.html" class="pd-lnk-3"><svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>Volver al paso 2</a>
+          <h1 class="pd-h1-2">Nueva orden de trabajo</h1>
+        </div>
+        <div class="pd-box-27">
+          <form class="tick pd-frm-1">
+            <div class="pd-box-28">
+              <span class="pd-txt-34">OT-1050</span>
+              <span class="text-15-ink">Borrador, se guarda solo</span>
+            </div>
+            <section class="pd-sec-3">
+              <span class="pd-txt-35"> <svg class="ico ico-16" aria-hidden="true"><use href="#i-check" /></svg> </span>
+              <p class="pd-p-1"><strong>Dónde:</strong> Frigorífico del Centro, Cámara de frío CF-03</p>
+              <a href="#" class="pd-lnk-4">Cambiar</a>
+            </section>
+            <section class="pd-sec-3">
+              <span class="pd-txt-35"> <svg class="ico ico-16" aria-hidden="true"><use href="#i-check" /></svg> </span>
+              <p class="pd-p-1"><strong>Qué:</strong> Correctivo, urgencia alta, 10/12, 2 horas</p>
+              <a href="../wireframes/admin/03-nueva-ot-paso1.html" class="pd-lnk-4">Cambiar</a>
+            </section>
+            <section class="pd-sec-4">
+              <span class="pd-txt-36">3</span>
+              <div class="pd-box-29">
+                <h2 class="pd-h2-2">Quién va y a qué hora</h2>
+                <div class="pd-box-30">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span class="pd-txt-37">
+                    <span>8:00</span>
+                    <span>13:00</span>
+                    <span>18:00</span>
+                  </span>
+                </div>
+                <div role="radiogroup" aria-label="Técnico" class="col-8">
+                  <label class="pd-lbl-2">
+                    <input type="radio" name="tec" checked class="pd-inp-2">
+                    <span class="pd-txt-38">MG</span>
+                    <span class="pd-txt-39">
+                      <strong class="text-16">Martín Gómez</strong>
+                      <span class="text-13-ink">Libre de 8 a 13</span>
+                    </span>
+                    <div class="pd-box-31">
+                      <span class="pd-txt-40"></span>
+                      <span class="pd-txt-41"></span>
+                    </div>
+                    <span class="pd-txt-42">Sugerido: tiene lugar a la mañana y ya atendió este equipo en julio</span>
+                  </label>
+                  <label class="pd-lbl-3">
+                    <input type="radio" name="tec" class="pd-inp-2">
+                    <span class="pd-txt-38">AF</span>
+                    <span class="pd-txt-39">
+                      <strong class="text-16">Ana Ferreyra</strong>
+                      <span class="text-13-ink">Libre de 11 a 14</span>
+                    </span>
+                    <div class="pd-box-31">
+                      <span class="pd-txt-43"></span>
+                      <span class="pd-txt-44"></span>
+                    </div>
+                  </label>
+                  <label class="pd-lbl-3">
+                    <input type="radio" name="tec" class="pd-inp-2">
+                    <span class="pd-txt-38">LD</span>
+                    <span class="pd-txt-39">
+                      <strong class="text-16">Lucas Díaz</strong>
+                      <span class="text-13-ink">Casi sin lugar</span>
+                    </span>
+                    <div class="pd-box-31">
+                      <span class="pd-txt-45"></span>
+                      <span class="pd-txt-46"></span>
+                    </div>
+                  </label>
+                  <label class="pd-lbl-3">
+                    <input type="radio" name="tec" class="pd-inp-2">
+                    <span class="pd-txt-38">SP</span>
+                    <span class="pd-txt-39">
+                      <strong class="text-16">Sofía Paz</strong>
+                      <span class="text-13-ink">Sin lugar ese día</span>
+                    </span>
+                    <div class="pd-box-31">
+                      <span class="pd-txt-47"></span>
+                    </div>
+                  </label>
+                </div>
+                <fieldset class="pd-fs-1">
+                  <legend class="pd-leg-1">Hora de inicio con Martín</legend>
+                  <div class="pd-box-32">
+                    <button type="button" class="pd-btn-2">8:00</button>
+                    <button type="button" class="pd-btn-3">9:00</button>
+                    <button type="button" class="pd-btn-2">10:00</button>
+                    <button type="button" class="pd-btn-2">11:00</button>
+                  </div>
+                </fieldset>
+              </div>
+            </section>
+            <div class="pd-box-33">
+              <a class="btn out" href="01-despacho.html">Dejar sin asignar</a>
+              <a class="btn" href="01-despacho.html">Asignar a Martín, 9:00</a>
+            </div>
+          </form>
+          <aside class="pd-aside-1">
+            <h2 class="pd-h2-2">Qué recibe el técnico</h2>
+            <div class="pd-box-34">
+              <p class="m-0">La orden aparece en su lista de <strong>"Mis órdenes"</strong> la próxima vez que tenga señal.</p>
+              <p class="m-0">Le llega con el checklist de correctivo de cámaras, el historial del equipo y la nota: <em>"La misma falla apareció en julio, llevar repuesto del compresor."</em></p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

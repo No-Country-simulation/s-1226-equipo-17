@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FieldFlow · Propuesta: Despacho del día</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../styles/propuestas-desktop.css">
+  </head>
+  <body>
+    <a href="../index.html" class="wf-index-link">Índice</a>
+    <div role="note" class="wf-proposal-note"><strong>Propuesta, no está en los issues.</strong> Ver de un vistazo qué OT del día están atrasadas o sin técnico, sin filtrar el listado.</div>
+    <div class="pd-box-1">
+      <svg width="0" height="0" aria-hidden="true" class="pos-abs">
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-5-5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <path d="M20 12H5" />
+          <path d="M11 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+          <path d="M9 5l7 7-7 7" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 4v16M4 12h16" />
+        </symbol>
+        <symbol id="i-wifi-off" viewBox="0 0 24 24">
+          <path d="M2 2l20 20" />
+          <path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5.1" />
+          <path d="M12 20h.01" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 3L2 20h20z" />
+          <path d="M12 10v4M12 17v.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="17" rx="1" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24">
+          <path d="M3 21l3-1 12-12-2-2L4 18z" />
+          <path d="M14 6l2 2M3 21h18" />
+        </symbol>
+      </svg>
+      <header class="pd-hdr-1">
+        <span class="pd-txt-1"><span class="pd-txt-2"></span>FieldFlow</span>
+        <nav aria-label="Secciones" class="pd-nav-1">
+          <a class="tab pd-lnk-1" href="01-despacho.html" aria-current="page">Despacho</a>
+          <a class="tab" href="#">Órdenes</a>
+          <a class="tab" href="#">Clientes y equipos</a>
+          <a class="tab" href="#">Técnicos</a>
+        </nav>
+        <label class="pd-lbl-1">
+          <svg class="ico" aria-hidden="true"><use href="#i-search" /></svg>
+          <input type="search" placeholder="Buscar orden, cliente o equipo" aria-label="Buscar" class="pd-inp-1">
+        </label>
+      </header>
+      <main class="pd-main-1">
+        <div class="pd-box-2">
+          <div class="pd-box-3">
+            <button aria-label="Día anterior" class="pd-btn-1"> <svg class="ico" aria-hidden="true"><use href="#i-back" /></svg> </button>
+            <h1 class="pd-h1-1">Martes 9 de diciembre</h1>
+            <button aria-label="Día siguiente" class="pd-btn-1">
+              <svg class="ico" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </button>
+          </div>
+          <span class="text-15-ink">14 órdenes en agenda, 4 sin asignar, 2 técnicos sin señal</span>
+          <a class="btn ml-auto" href="../wireframes/admin/03-nueva-ot-paso1.html"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>Nueva orden</a>
+        </div>
+        <div class="pd-box-4">
+          <section aria-labelledby="sa" class="pd-sec-1">
+            <h2 id="sa" class="pd-h2-1">Sin asignar <span class="pd-txt-3">4</span></h2>
+            <div aria-hidden="true" class="pd-box-5"></div>
+            <article class="tick pd-art-1">
+              <div class="pd-box-6">
+                <strong class="pd-str-1">OT-1039</strong>
+                <span class="lbl">Correctivo</span>
+              </div>
+              <span class="fw-600">Compresor CO-07</span>
+              <span class="text-ink">Molino La Esperanza, Planta Almafuerte</span>
+              <span class="pd-txt-4">Prioridad alta: el equipo está parado</span>
+            </article>
+            <article class="tick shadow-none">
+              <div class="pd-box-6">
+                <strong class="pd-str-1">OT-1049</strong>
+                <span class="lbl">Correctivo</span>
+              </div>
+              <span class="fw-600">Cámara de frío CF-01</span>
+              <span class="text-ink">Frigorífico del Centro, Planta</span>
+              <span class="pd-txt-4">Prioridad media</span>
+            </article>
+            <article class="tick shadow-none">
+              <div class="pd-box-6">
+                <strong class="pd-str-1">OT-1037</strong>
+                <span class="lbl">Inspección</span>
+              </div>
+              <span class="fw-600">Montacargas MC-02</span>
+              <span class="text-ink">Frigorífico del Centro, Depósito</span>
+              <span class="pd-txt-4">Prioridad media</span>
+            </article>
+            <article class="tick shadow-none">
+              <div class="pd-box-6">
+                <strong class="pd-str-1">OT-1048</strong>
+                <span class="lbl">Preventivo</span>
+              </div>
+              <span class="fw-600">Caldera CA-01</span>
+              <span class="text-ink">Escuela N° 12, Edificio principal</span>
+              <span class="pd-txt-4">Vence el 12/12</span>
+            </article>
+          </section>
+          <section aria-labelledby="ag" class="pd-sec-2">
+            <h2 id="ag" class="pd-h2-2">Agenda de técnicos</h2>
+            <div class="pd-box-7">
+              <div class="pd-box-8">
+                <div class="pd-box-9"></div>
+                <div class="pd-box-10">
+                  <span class="pd-txt-5">8:00</span>
+                  <span class="pd-txt-6">9:00</span>
+                  <span class="pd-txt-7">10:00</span>
+                  <span class="pd-txt-8">11:00</span>
+                  <span class="pd-txt-9">12:00</span>
+                  <span class="pd-txt-10">13:00</span>
+                  <span class="pd-txt-11">14:00</span>
+                  <span class="pd-txt-12">15:00</span>
+                  <span class="pd-txt-13">16:00</span>
+                  <span class="pd-txt-14">17:00</span>
+                </div>
+              </div>
+              <div class="pd-box-11">
+                <div class="pd-box-12">
+                  <span class="pd-txt-15">LD</span>
+                  <span class="pd-txt-16">
+                    <strong class="text-15">Lucas Díaz</strong>
+                    <span class="pd-txt-17"><span class="pd-txt-18"><svg class="ico ico-16" aria-hidden="true"><use href="#i-wifi-off" /></svg></span>Sin señal desde 10:40, 3 registros por enviar</span>
+                  </span>
+                </div>
+                <div class="pd-box-13">
+                  <span aria-hidden="true" class="pd-txt-19"></span>
+                  <span aria-hidden="true" class="pd-txt-20"></span>
+                  <span aria-hidden="true" class="pd-txt-21"></span>
+                  <span aria-hidden="true" class="pd-txt-22"></span>
+                  <span aria-hidden="true" class="pd-txt-23"></span>
+                  <span aria-hidden="true" class="pd-txt-24"></span>
+                  <span aria-hidden="true" class="pd-txt-25"></span>
+                  <span aria-hidden="true" class="pd-txt-26"></span>
+                  <span aria-hidden="true" class="pd-txt-27"></span>
+                  <div class="blk pd-box-14">
+                    <strong class="text-14">OT-1040</strong>
+                    <span>Caldera CA-02</span>
+                    <span class="fw-600">Finalizada</span>
+                  </div>
+                  <div class="blk pd-box-15">
+                    <strong class="text-14">OT-1042</strong>
+                    <span>Cámara CF-03</span>
+                    <span class="fw-600">En ejecución</span>
+                  </div>
+                  <div class="blk pd-box-16">
+                    <strong class="text-14">OT-1044</strong>
+                    <span>Bomba BA-01</span>
+                    <span class="fw-600">Asignada</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pd-box-11">
+                <div class="pd-box-12">
+                  <span class="pd-txt-15">AF</span>
+                  <span class="pd-txt-16">
+                    <strong class="text-15">Ana Ferreyra</strong>
+                    <span class="pd-txt-17"><span class="pd-txt-28"></span>En línea</span>
+                  </span>
+                </div>
+                <div class="pd-box-13">
+                  <span aria-hidden="true" class="pd-txt-19"></span>
+                  <span aria-hidden="true" class="pd-txt-20"></span>
+                  <span aria-hidden="true" class="pd-txt-21"></span>
+                  <span aria-hidden="true" class="pd-txt-22"></span>
+                  <span aria-hidden="true" class="pd-txt-23"></span>
+                  <span aria-hidden="true" class="pd-txt-24"></span>
+                  <span aria-hidden="true" class="pd-txt-25"></span>
+                  <span aria-hidden="true" class="pd-txt-26"></span>
+                  <span aria-hidden="true" class="pd-txt-27"></span>
+                  <div class="blk pd-box-17">
+                    <strong class="text-14">OT-1041</strong>
+                    <span>Grupo GE-01</span>
+                    <span class="fw-600">Finalizada</span>
+                  </div>
+                  <div class="blk pd-box-18">
+                    <strong class="text-14">OT-1047</strong>
+                    <span>Aire AA-07</span>
+                    <span class="fw-600">Asignada</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pd-box-11">
+                <div class="pd-box-12">
+                  <span class="pd-txt-15">MG</span>
+                  <span class="pd-txt-16">
+                    <strong class="text-15">Martín Gómez</strong>
+                    <span class="pd-txt-17"><span class="pd-txt-28"></span>En línea</span>
+                  </span>
+                </div>
+                <div class="pd-box-13">
+                  <span aria-hidden="true" class="pd-txt-19"></span>
+                  <span aria-hidden="true" class="pd-txt-20"></span>
+                  <span aria-hidden="true" class="pd-txt-21"></span>
+                  <span aria-hidden="true" class="pd-txt-22"></span>
+                  <span aria-hidden="true" class="pd-txt-23"></span>
+                  <span aria-hidden="true" class="pd-txt-24"></span>
+                  <span aria-hidden="true" class="pd-txt-25"></span>
+                  <span aria-hidden="true" class="pd-txt-26"></span>
+                  <span aria-hidden="true" class="pd-txt-27"></span>
+                  <div class="blk pd-box-19">
+                    <strong class="text-14">OT-1038</strong>
+                    <span>Aire AA-12</span>
+                    <span class="fw-600">En camino</span>
+                  </div>
+                  <div class="blk pd-box-20">
+                    <strong class="text-14">Soltá para asignar</strong>
+                    <span>OT-1039, 2 h estimadas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pd-box-11">
+                <div class="pd-box-12">
+                  <span class="pd-txt-15">SP</span>
+                  <span class="pd-txt-16">
+                    <strong class="text-15">Sofía Paz</strong>
+                    <span class="pd-txt-17"><span class="pd-txt-18"><svg class="ico ico-16" aria-hidden="true"><use href="#i-wifi-off" /></svg></span>Sin señal desde 11:02, todo enviado</span>
+                  </span>
+                </div>
+                <div class="pd-box-13">
+                  <span aria-hidden="true" class="pd-txt-19"></span>
+                  <span aria-hidden="true" class="pd-txt-20"></span>
+                  <span aria-hidden="true" class="pd-txt-21"></span>
+                  <span aria-hidden="true" class="pd-txt-22"></span>
+                  <span aria-hidden="true" class="pd-txt-23"></span>
+                  <span aria-hidden="true" class="pd-txt-24"></span>
+                  <span aria-hidden="true" class="pd-txt-25"></span>
+                  <span aria-hidden="true" class="pd-txt-26"></span>
+                  <span aria-hidden="true" class="pd-txt-27"></span>
+                  <div class="blk pd-box-21">
+                    <strong class="text-14">OT-1043</strong>
+                    <span>Tablero TE-04</span>
+                    <span class="fw-600">Finalizada</span>
+                  </div>
+                  <div class="blk pd-box-22">
+                    <strong class="text-14">OT-1045</strong>
+                    <span>Montacargas MC-01</span>
+                    <span class="fw-600">En ejecución</span>
+                  </div>
+                  <div class="blk pd-box-23">
+                    <strong class="text-14">OT-1046</strong>
+                    <span>Cámara CF-03</span>
+                    <span class="fw-600">Asignada</span>
+                  </div>
+                </div>
+              </div>
+              <div aria-label="Hora actual 11:15" class="pd-box-24">
+                <span class="pd-txt-29">11:15</span>
+              </div>
+            </div>
+            <div class="pd-box-25">
+              <span class="pd-txt-30"><span class="pd-txt-31"></span>En ejecución</span>
+              <span class="pd-txt-30"><span class="pd-txt-31"></span>En camino</span>
+              <span class="pd-txt-30"><span class="pd-txt-32"></span>Asignada</span>
+              <span class="pd-txt-30"><span class="pd-txt-33"></span>Finalizada</span>
+            </div>
+          </section>
+        </div>
+        <section aria-labelledby="ra" class="col-12">
+          <h2 id="ra" class="pd-h2-2">Requiere atención</h2>
+          <div class="pd-box-26">
+            <a href="03-recorrido-ot.html" class="pd-lnk-2">
+              <svg class="ico" aria-hidden="true"><use href="#i-alert" /></svg>
+              <span>
+                <strong class="pd-str-2">OT-1042 reportó una falla</strong>
+                <span class="text-14">Ruido en el compresor de la CF-03. Ver la evidencia.</span>
+              </span>
+            </a>
+            <a href="#" class="pd-lnk-2">
+              <svg class="ico" aria-hidden="true"><use href="#i-calendar" /></svg>
+              <span>
+                <strong class="pd-str-2">2 preventivos vencen esta semana</strong>
+                <span class="text-14">Caldera CA-01 y Grupo GE-02. Asignalos antes del viernes.</span>
+              </span>
+            </a>
+            <a href="#" class="pd-lnk-2">
+              <svg class="ico" aria-hidden="true"><use href="#i-pen" /></svg>
+              <span>
+                <strong class="pd-str-2">OT-1036 espera conformidad</strong>
+                <span class="text-14">Hace 2 días. El cliente no estaba al cerrar el trabajo.</span>
+              </span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

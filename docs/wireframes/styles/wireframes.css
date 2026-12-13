@@ -1,0 +1,129 @@
+@layer base, overrides;
+
+@layer base {
+  body {
+    margin: 0;
+    background: #FFFFFF;
+    outline: 2px solid #111111;
+    outline-offset: -2px;
+  }
+
+  a {
+    color: #111111;
+  }
+
+  .ico {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 6px;
+    background: #111111;
+    font: 700 17px 'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    color: #FFFFFF;
+  }
+
+  .out {
+    background: #FFFFFF;
+    outline: 2px solid #111111;
+    outline-offset: -2px;
+    border: 2px solid #111111;
+    color: #111111;
+  }
+
+  .lnk {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .inp {
+    font: inherit;
+    font-weight: 400;
+    font-size: 16px;
+    padding: 0 12px;
+    border: 2px solid #111111;
+    border-radius: 6px;
+    min-height: 48px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    outline: 2px solid #111111;
+    outline-offset: -2px;
+    color: #111111;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .err {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .hint {
+    font-size: 14px;
+    color: #111111;
+  }
+
+  .card {
+    background: #FFFFFF;
+    outline: 2px solid #111111;
+    outline-offset: -2px;
+    border-radius: 6px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .t {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+  }
+
+  .t th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    outline: 2px solid #111111;
+    outline-offset: -2px;
+    border-bottom: 2px solid #111111;
+  }
+
+  .t td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #111111;
+    vertical-align: top;
+  }
+}

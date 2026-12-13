@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FieldFlow · Clientes y sedes (CU-02, CU-03)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../../styles/wireframes.css">
+    <link rel="stylesheet" href="../../styles/admin.css">
+  </head>
+  <body>
+    <a href="../../index.html" class="wf-index-link">Índice</a>
+    <div class="adm-box-1">
+      <svg width="0" height="0" aria-hidden="true" class="pos-abs">
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+          <path d="M5 9l7 7 7-7" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 4v16M4 12h16" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-5-5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <path d="M20 12H5" />
+          <path d="M11 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+          <path d="M9 5l7 7-7 7" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M4 12.5l5 5L20 6.5" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 3L2 20h20z" />
+          <path d="M12 10v4M12 17v.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="17" rx="1" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+        </symbol>
+      </svg>
+      <header class="adm-hdr-1">
+        <strong class="adm-str-2">FieldFlow</strong>
+        <nav aria-label="Secciones" class="adm-nav-1">
+          <a href="02-listado-ot.html" class="adm-lnk-2">Órdenes</a>
+          <a href="09-clientes-y-sedes.html" aria-current="page" class="adm-lnk-1">Clientes</a>
+          <a href="11-tecnicos.html" class="adm-lnk-2">Técnicos</a>
+          <a href="12-categorias.html" class="adm-lnk-2">Configuración</a>
+        </nav>
+        <span class="adm-txt-1">Luis Gómez (administrador)</span>
+        <a href="01-login.html" class="lnk text-15">Cerrar sesión</a>
+      </header>
+      <main class="adm-main-1">
+        <div class="adm-box-4">
+          <h1 class="adm-h1-2">Clientes</h1>
+          <div class="adm-box-5">
+            <span class="btn"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>Nuevo cliente</span>
+          </div>
+        </div>
+        <div class="adm-box-24">
+          <div class="col-12">
+            <label class="lbl">Buscar<span class="inp text-ink">Nombre del cliente</span></label>
+            <div tabindex="0" role="region" aria-label="Tabla" class="adm-box-7">
+              <table class="t">
+                <thead>
+                  <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Teléfono</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Frigorífico Sur</strong> (abierto)</td>
+                    <td>compras@frigosur.com</td>
+                    <td>+54 11 5555-0000</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="lnk" href="#">Clínica del Parque</a>
+                    </td>
+                    <td>—</td>
+                    <td>+54 351 444-2020</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="lnk" href="#">Molino Santa Rosa</a>
+                    </td>
+                    <td>admin@molinosr.com</td>
+                    <td>—</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="lnk" href="#">Escuela N° 12</a>
+                    </td>
+                    <td>—</td>
+                    <td>+54 3571 42-1111</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <section class="card adm-sec-4">
+            <div class="adm-box-25">
+              <h2 class="adm-h2-3">Frigorífico Sur</h2>
+              <span class="adm-txt-16">
+                <a class="lnk" href="#">Editar</a>
+                <a class="lnk" href="#">Dar de baja</a>
+              </span>
+            </div>
+            <span class="hint">compras@frigosur.com, +54 11 5555-0000</span>
+            <div class="adm-box-26">
+              <h3 class="adm-h2-2">Sedes</h3>
+              <span class="btn out adm-txt-17"><svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>Nueva sede</span>
+            </div>
+            <div tabindex="0" role="region" aria-label="Tabla" class="adm-box-7">
+              <table class="t">
+                <thead>
+                  <tr>
+                    <th scope="col">Sede</th>
+                    <th scope="col">Dirección</th>
+                    <th scope="col">Contacto</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="lnk" href="10-equipos.html">Planta Quilmes</a>
+                    </td>
+                    <td>Av. Calchaquí 1200, Quilmes</td>
+                    <td>Marcos Díaz<br>+54 11 4444-1111</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Depósito</td>
+                    <td>Ruta 2 km 34</td>
+                    <td>—</td>
+                    <td>
+                      <span class="row-wrap-12">
+                        <a href="#" class="lnk text-14">Editar</a>
+                        <a href="#" class="lnk text-14">Dar de baja</a>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="adm-box-27">
+              <strong class="adm-str-3">Nueva sede</strong>
+              <div class="adm-box-28">
+                <label class="lbl">Nombre *<span class="inp">Oficinas</span></label>
+                <label class="lbl">Dirección *<span class="inp adm-txt-13"></span><span class="err">La dirección es obligatoria.</span></label>
+                <label class="lbl">Nombre de contacto<span class="inp text-ink">Ej.: Marcos Díaz</span></label>
+                <label class="lbl">Teléfono de contacto<span class="inp text-ink">Ej.: +54 11 4444-1111</span></label>
+              </div>
+              <div class="adm-box-21">
+                <span class="btn out">Cancelar</span>
+                <span class="btn">Guardar sede</span>
+              </div>
+            </div>
+            <p class="hint m-0">Al dar de baja pide confirmación: "¿Dar de baja la sede {nombre}?". Tras guardar: "Sede guardada."</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

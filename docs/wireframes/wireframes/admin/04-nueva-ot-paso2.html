@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FieldFlow · Nueva OT, paso 2: servicio (CU-06)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../../styles/wireframes.css">
+    <link rel="stylesheet" href="../../styles/admin.css">
+  </head>
+  <body>
+    <a href="../../index.html" class="wf-index-link">Índice</a>
+    <div class="adm-box-1">
+      <svg width="0" height="0" aria-hidden="true" class="pos-abs">
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+          <path d="M5 9l7 7 7-7" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 4v16M4 12h16" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-5-5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <path d="M20 12H5" />
+          <path d="M11 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+          <path d="M9 5l7 7-7 7" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M4 12.5l5 5L20 6.5" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 3L2 20h20z" />
+          <path d="M12 10v4M12 17v.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="17" rx="1" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+        </symbol>
+      </svg>
+      <header class="adm-hdr-1">
+        <strong class="adm-str-2">FieldFlow</strong>
+        <nav aria-label="Secciones" class="adm-nav-1">
+          <a href="02-listado-ot.html" aria-current="page" class="adm-lnk-1">Órdenes</a>
+          <a href="09-clientes-y-sedes.html" class="adm-lnk-2">Clientes</a>
+          <a href="11-tecnicos.html" class="adm-lnk-2">Técnicos</a>
+          <a href="12-categorias.html" class="adm-lnk-2">Configuración</a>
+        </nav>
+        <span class="adm-txt-1">Luis Gómez (administrador)</span>
+        <a href="01-login.html" class="lnk text-15">Cerrar sesión</a>
+      </header>
+      <main class="adm-main-1">
+        <a href="02-listado-ot.html" class="lnk adm-lnk-4"><svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>Volver a órdenes</a>
+        <div class="card adm-box-10">
+          <div class="adm-box-11">
+            <h1 class="adm-h1-1">Nueva OT</h1>
+            <span class="adm-txt-8">Paso 2 de 3</span>
+          </div>
+          <div class="adm-box-12">
+            <span class="adm-txt-11"><span class="adm-txt-10"></span>1. Equipo</span>
+            <span class="adm-txt-9"><span class="adm-txt-10"></span>2. Servicio</span>
+            <span class="adm-txt-11"><span class="adm-txt-12"></span>3. Técnico</span>
+          </div>
+          <h2 class="adm-h2-1">Qué hay que hacer</h2>
+          <fieldset class="adm-fs-1">
+            <legend class="adm-leg-1">Tipo de servicio *</legend>
+            <label class="adm-lbl-1">
+              <input type="radio" name="ts" checked class="adm-inp-1">
+              <span class="flex-1">
+                <strong>Mantenimiento de compresor</strong>
+                <br>
+                <span class="hint">8 ítems, fotos mínimas: 1 antes, 1 después</span>
+              </span>
+            </label>
+            <label class="adm-lbl-2">
+              <input type="radio" name="ts" class="adm-inp-1">
+              <span class="flex-1">
+                <strong>Mantenimiento preventivo 250 h</strong>
+                <br>
+                <span class="hint">12 ítems, fotos mínimas: 2 antes, 1 después</span>
+              </span>
+            </label>
+            <label class="adm-lbl-2">
+              <input type="radio" name="ts" class="adm-inp-1">
+              <span class="flex-1">
+                <strong>Reparación correctiva</strong>
+                <br>
+                <span class="hint">6 ítems, fotos mínimas: 1 antes, 2 después</span>
+              </span>
+            </label>
+            <span class="hint">Solo los servicios de la categoría del equipo: Maquinaria pesada.</span>
+          </fieldset>
+          <div class="adm-box-14">
+            <label class="lbl">Fecha programada *<span class="inp adm-txt-13">15/03/2026</span><span class="err">La fecha no puede ser anterior a hoy.</span></label>
+            <label class="lbl">Instrucciones<span class="inp adm-txt-14">Llevar filtro de aire de repuesto.</span><span class="hint adm-txt-15">34 / 2000</span></label>
+          </div>
+          <div class="adm-box-13">
+            <a class="btn out" href="03-nueva-ot-paso1.html">Atrás</a>
+            <a class="btn" href="05-nueva-ot-paso3.html">Siguiente</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
