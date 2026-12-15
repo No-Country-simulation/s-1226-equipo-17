@@ -22,24 +22,26 @@ FieldFlow es un sistema de gestión de servicios técnicos en campo (simulación
 - **El cliente no es usuario del sistema.** Su conformidad se registra en el celular del técnico.
 
 ## Stack
-- **Backend:** Java 21 y Spring Boot 3: Spring Web, Spring Data JPA, Validation, Spring Security con JWT, Flyway para las migraciones y springdoc (Swagger) para documentar la API.
+- **Backend:** Java 21 y Spring Boot 4 (Maven): Spring Web, Spring Data JPA, Validation, Spring Security con JWT, Actuator (health check), Flyway para las migraciones y springdoc-openapi 3.x (Swagger) para documentar la API.
 - **Base de datos:** PostgreSQL. Los datos variables (atributos de la categoría y respuestas del checklist) van en columnas `JSONB`.
-- **Frontend:** una sola app en React con Vite y TypeScript, armada como **PWA** (`vite-plugin-pwa`). Usa React Router, TanStack Query para los datos del admin, react-hook-form con zod para los formularios y **Dexie** (IndexedDB) para trabajar sin conexión.
+- **Frontend:** una sola app en React 19 con Vite y TypeScript, armada como **PWA** (`vite-plugin-pwa`). Lint con oxlint. Usa React Router, TanStack Query para los datos del admin, react-hook-form con zod para los formularios y **Dexie** (IndexedDB) para trabajar sin conexión.
 - **Fotos:** en Cloudflare R2, nunca en la base. La base guarda solo sus datos: OT, momento `ANTES` o `DESPUES`, clave en R2 y fecha.
 - **Tests:** JUnit 5 y Spring Boot Test con Testcontainers (Postgres real) en el backend, y Vitest en el frontend.
 - **Autenticación:** token JWT con expiración. El token dura 12 horas (propuesta, CU-01).
 
 ## Estructura y comandos
-Estructura prevista del repo:
+Estructura del repo:
 
 ```
 backend/     API en Spring Boot
 frontend/    app React (admin y PWA del técnico)
 docs/        wireframes y documentación
 docker-compose.yml   Postgres para desarrollo local
+.env.example         variables de entorno del backend
+.github/workflows/   CI: build, lint y tests de backend y frontend en cada PR
 ```
 
-Comandos previstos (actualizar cuando exista el código):
+Comandos:
 
 | Qué | Comando |
 | --- | --- |
@@ -48,6 +50,7 @@ Comandos previstos (actualizar cuando exista el código):
 | Tests del backend | `cd backend && ./mvnw test` |
 | Frontend | `cd frontend && npm install && npm run dev` |
 | Tests del frontend | `cd frontend && npm test` |
+| Lint del frontend | `cd frontend && npm run lint` |
 
 ## Arquitectura
 
@@ -69,7 +72,7 @@ com.fieldflow
 - **Controllers finos:** reciben, validan y delegan. Las reglas de negocio van en el service o en la entidad.
 - **Reglas en un solo lugar:** por ejemplo, `orden.finalizar()` verifica fotos, checklist y conformidad. No se repiten chequeos en varios archivos.
 - **DTOs en la API:** nunca se exponen entidades de JPA. Nombres: `CrearOrdenRequest`, `OrdenResponse`.
-- **Errores:** un `@ControllerAdvice` produce siempre el formato `{ codigo, mensaje, campos }`.
+- **Errores:** `comun/error/ManejadorErrores` produce siempre el formato `{ codigo, mensaje, campos }`. Para una regla de negocio se lanza `NegocioException(status, codigo, mensaje)` con el código y el mensaje del issue.
 - **Concurrencia:** la entidad `OrdenTrabajo` usa `@Version`, que se expone como `version` en la API.
 - **Migraciones:** la base cambia solo con scripts de Flyway (`V1__crear_tablas_base.sql`, `V2__...`). Nunca editar una migración ya mergeada: se agrega una nueva.
 - **No usar** puertos y adaptadores ni separar el modelo de dominio de JPA. Para este alcance suma código sin aportar.
