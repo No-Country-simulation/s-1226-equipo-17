@@ -1,0 +1,18 @@
+/* Colores y tipografía todavía no están definidos: escala de grises.
+   Cuando se definan, se cambian solo estos tokens. */
+:root {
+  --color-texto: #111111;
+  --color-fondo: #ffffff;
+  --color-borde: #111111;
+  --color-suave: #5f5f5f;
+  --espacio: 16px;
+  --toque-minimo: 48px; /* uso con guantes */
+  font-family: system-ui, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+button, input, select, textarea { font: inherit; min-height: var(--toque-minimo); }
