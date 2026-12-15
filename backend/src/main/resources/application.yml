@@ -1,0 +1,47 @@
+# Los valores por defecto sirven para desarrollo local con docker compose.
+# En Railway se definen como variables de entorno (ver .env.example en la raíz).
+spring:
+  application:
+    name: fieldflow
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fieldflow}
+    username: ${DB_USER:fieldflow}
+    password: ${DB_PASSWORD:fieldflow}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5} # Neon gratuito: pool chico
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # el esquema lo maneja Flyway, nunca Hibernate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080} # Railway define PORT
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    enabled: ${SWAGGER_HABILITADO:true}
+
+fieldflow:
+  cors:
+    origenes-permitidos: ${CORS_ORIGENES:http://localhost:5173}
+  origen-secreto:
+    encabezado: X-Origen-Cloudflare
+    valor: ${CLOUDFLARE_SECRETO:} # vacío en local: el filtro no se aplica
