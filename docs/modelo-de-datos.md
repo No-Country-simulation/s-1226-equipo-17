@@ -1,10 +1,10 @@
 # Modelo de datos de FieldFlow
 
-Este documento describe las tablas que existen **hoy** en PostgreSQL, tal como las crean las migraciones de Flyway de `backend/src/main/resources/db/migration/` (V1 a V5). Lo que todavía no tiene migración está en [Pendiente](#pendiente). La arquitectura general está en [arquitectura.md](arquitectura.md).
+Este documento describe las tablas que existen **hoy** en PostgreSQL, tal como las crean las migraciones de Flyway de `backend/src/main/resources/db/migration/` (V1 a V7). Lo que todavía no tiene migración está en [Pendiente](#pendiente). La arquitectura general está en [arquitectura.md](arquitectura.md).
 
 ## Reglas generales
 
-- **El esquema cambia solo con Flyway.** Hibernate corre con `ddl-auto: validate`: verifica que las entidades coincidan con las tablas, pero no las crea ni las modifica. Una migración ya mergeada no se edita: se agrega una nueva (`V6__...`). Flyway registra lo aplicado en su propia tabla, `flyway_schema_history`.
+- **El esquema cambia solo con Flyway.** Hibernate corre con `ddl-auto: validate`: verifica que las entidades coincidan con las tablas, pero no las crea ni las modifica. Una migración ya mergeada no se edita: se agrega una nueva (`V8__...`). Flyway registra lo aplicado en su propia tabla, `flyway_schema_history`.
 - **Identificadores:** todas las tablas usan `id UUID` como clave primaria. Los genera la aplicación (`UUID.randomUUID()`), no la base.
 - **Bajas lógicas:** todas las tablas tienen `activo BOOLEAN NOT NULL DEFAULT TRUE`. Dar de baja pone `activo = false`; nunca se borra una fila.
 - **Fechas:** `creado_en TIMESTAMPTZ NOT NULL DEFAULT now()` en todas las tablas, y la conexión JDBC trabaja en UTC.
@@ -65,8 +65,21 @@ erDiagram
         timestamptz creado_en
     }
 
+    tipos_servicio {
+        uuid id PK
+        uuid categoria_id FK "NOT NULL, no cambia"
+        varchar nombre "80, único por categoría y lower(nombre) entre activos"
+        integer fotos_antes_minimas "1 a 5"
+        integer fotos_despues_minimas "1 a 5"
+        jsonb items "lista ordenada de ítems del checklist"
+        boolean activo "baja lógica"
+        bigint version "bloqueo optimista"
+        timestamptz creado_en
+    }
+
     clientes ||--o{ sedes : "tiene"
     categorias ||--o{ atributos_categoria : "define"
+    categorias ||--o{ tipos_servicio : "ofrece"
 ```
 
 `usuarios` no tiene relaciones todavía: las tendrá cuando existan las OT (técnico asignado).
@@ -119,7 +132,20 @@ Los "datos del equipo" que define cada categoría. Entidad `com.fieldflow.catalo
 
 Issue: [CU-13 #13](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/13).
 
-### Datos iniciales (V5)
+### `tipos_servicio` (V6, CU-14)
+
+Tipos de servicio de cada categoría, con la plantilla del checklist y las fotos mínimas. Entidad `com.fieldflow.catalogo.TipoServicio`.
+
+- `categoria_id` es clave foránea a `categorias (id)`, con el **índice `tipos_servicio_categoria_id`** (no único). Un tipo no cambia nunca de categoría (`updatable = false`; la API responde `400` "La categoría no se puede cambiar."). No se crea (ni se clona) un tipo en una categoría dada de baja (`409 CATEGORIA_INACTIVA`).
+- **Índice único parcial `tipos_servicio_nombre_activo_unico` sobre `(categoria_id, lower(nombre))` `WHERE activo`:** el nombre no se repite entre los tipos activos de la misma categoría, sin distinguir mayúsculas. En otra categoría sí se puede repetir, y un tipo dado de baja libera su nombre.
+- `fotos_antes_minimas` y `fotos_despues_minimas` tienen un `CHECK` de 1 a 5.
+- `items` es `JSONB` con la lista completa del checklist en su orden: `[{ "texto", "tipoRespuesta", "opciones", "unidad", "obligatorio" }]`. `tipoRespuesta` es `SI_NO`, `OPCION`, `NUMERO` o `TEXTO`; `opciones` solo en `OPCION` y `unidad` solo en `NUMERO` (si no, `null`). La posición (desde 1) es el lugar en la lista. Editar reemplaza la lista entera. Las reglas de cada ítem las valida la API; la base solo exige que sea una lista (`CHECK (jsonb_typeof(items) = 'array')`). Ver el [ADR 0008](adr/0008-checklist-de-tipos-de-servicio-en-jsonb.md).
+- `version` es la columna de `@Version`. Editar y dar de baja cargan la fila con bloqueo de escritura (`SELECT ... FOR UPDATE`, espera máxima 5 s), como en categorías.
+- Las OT copiarán `items` y las fotos mínimas al crearse (CU-06, pendiente), así que cambiar o dar de baja un tipo no afecta a las OT ya creadas.
+
+Issue: [CU-14 #14](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/14).
+
+### Datos iniciales (V5 y V7)
 
 `V5__categorias_de_ejemplo.sql` carga dos categorías de ejemplo con ids fijos, que se editan y se dan de baja como cualquier otra:
 
@@ -127,6 +153,14 @@ Issue: [CU-13 #13](https://github.com/No-Country-simulation/s-1226-equipo-17/iss
 | --- | --- |
 | Maquinaria pesada | 1: Horómetro, `NUMERO` en h, obligatorio · 2: Combustible, `LISTA` · 3: Fecha de fabricación, `FECHA` |
 | Climatización | 1: Frigorías, `NUMERO` en frig/h, obligatorio · 2: Refrigerante, `LISTA` · 3: Ubicación, `TEXTO` |
+
+`V7__tipos_servicio_de_ejemplo.sql` carga tres tipos de servicio de ejemplo en esas categorías, con ids fijos (`0c14a000-…`), que se editan y se dan de baja como cualquier otro. Solo los inserta en las categorías de ejemplo que estén activas cuando corre la migración (`INSERT ... SELECT` desde `categorias` con `WHERE activo`): si una ya estaba dada de baja, sus tipos de ejemplo no se crean.
+
+| Tipo de servicio | Categoría | Fotos mínimas (antes / después) | Ítems (en orden) |
+| --- | --- | --- | --- |
+| Mantenimiento preventivo 250 h | Maquinaria pesada | 1 / 1 | ¿El filtro de aire está limpio? (`SI_NO`) · Presión de aceite (`NUMERO`, psi) · Estado de las correas (`OPCION`: Bueno, Regular, Malo) · Número de serie del filtro instalado (`TEXTO`, opcional) |
+| Reparación correctiva | Maquinaria pesada | 2 / 2 | Falla encontrada (`TEXTO`) · ¿Se reemplazaron repuestos? (`SI_NO`) · Horas de trabajo (`NUMERO`, h) · ¿El equipo quedó operativo? (`SI_NO`) |
+| Mantenimiento preventivo | Climatización | 1 / 1 | ¿El filtro está limpio? (`SI_NO`) · Presión del refrigerante (`NUMERO`, psi) · Estado del serpentín (`OPCION`: Limpio, Sucio, Dañado) · Temperatura de salida (`NUMERO`, °C, opcional) |
 
 Las migraciones no cargan usuarios: el administrador inicial sale de variables de entorno (`AdminInicial`).
 
@@ -149,8 +183,7 @@ Estas partes del modelo no tienen migración todavía. Se describen según CLAUD
 | --- | --- | --- |
 | Equipos | CU-04 [#4](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/4) | Cada equipo pertenece a una sede y a una categoría. Los valores de los datos de su categoría irán en `JSONB`. Cuando exista, `CategoriaService.equiposActivos` (hoy siempre 0) pasará a contarlos y `CATEGORIA_CON_EQUIPOS` empezará a aplicarse. |
 | Historial del equipo | CU-09 [#9](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/9) | Se arma a partir de las OT del equipo. |
-| Tipos de servicio y checklist | CU-14 [#14](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/14) | Cada tipo pertenece a una categoría y trae su plantilla de checklist (ítems `SI_NO`, `OPCION`, `NUMERO` o `TEXTO`) y la cantidad mínima de fotos de antes y de después. |
-| Órdenes de trabajo (OT) | CU-06 [#6](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/6), CU-07 [#7](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/7), CU-08 [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | Número correlativo, equipo, tipo de servicio, técnico (usuario `TECNICO`) opcional, estado (`PENDIENTE` → `ASIGNADA` → `EN_EJECUCION` → `FINALIZADA`) y `version` (`@Version`). Al crearse copia los ítems del checklist y las fotos mínimas del tipo de servicio. |
+| Órdenes de trabajo (OT) | CU-06 [#6](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/6), CU-07 [#7](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/7), CU-08 [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | Número correlativo, equipo, tipo de servicio, técnico (usuario `TECNICO`) opcional, estado (`PENDIENTE` → `ASIGNADA` → `EN_EJECUCION` → `FINALIZADA`) y `version` (`@Version`). Al crearse copia los ítems del checklist (`tipos_servicio.items`) y las fotos mínimas del tipo de servicio; un tipo dado de baja no se acepta (`409 TIPO_SERVICIO_INACTIVO`). |
 | Contenido de la OT | CU-11 [#11](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/11), CU-12 [#12](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/12) | Respuestas del checklist (en `JSONB`), observaciones, conformidad (`nombre` o `motivoAusencia`, nunca los dos) y eventos de estado. |
 | Fotos | CU-12 [#12](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/12), CU-08 [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | El archivo nunca va a la base: la tabla guardará la OT, el momento (`ANTES` o `DESPUES`), la clave del archivo en el almacenamiento y la fecha. El id lo genera el celular. Ver el [ADR 0007](adr/0007-fotos-subidas-al-backend.md). |
 | `..._CON_OT_ABIERTAS` al dar de baja | CU-06 [#6](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/6) (propuesta) | Hoy dar de baja un cliente, una sede o un técnico no mira las OT, porque no existen. |

@@ -76,7 +76,7 @@ flowchart TB
 
     auth["auth<br/>login, JWT, técnicos<br/>(CU-01, CU-05)"]
     clientes["clientes<br/>clientes y sedes<br/>(CU-02, CU-03)"]
-    catalogo["catalogo<br/>categorías y sus datos<br/>(CU-13)"]
+    catalogo["catalogo<br/>categorías y sus datos,<br/>tipos de servicio y checklist<br/>(CU-13, CU-14)"]
 
     equipos["equipos<br/>(pendiente, CU-04, CU-09)"]
     ordenes["ordenes<br/>(pendiente, CU-06 a CU-08, CU-11)"]
@@ -95,7 +95,7 @@ flowchart TB
 | --- | --- | --- |
 | `com.fieldflow.auth` | `AuthController`, `AuthService`, `TokenService`, `AdminInicial`, `TecnicoController`, `TecnicoService`, entidad `Usuario`, enum `Rol` | `POST /api/auth/login`; `GET`, `POST /api/tecnicos`; `GET`, `PUT`, `DELETE /api/tecnicos/{id}` |
 | `com.fieldflow.clientes` | `ClienteController`, `SedeController`, sus services, entidades `Cliente` y `Sede` | `GET`, `POST /api/clientes`; `GET`, `PUT`, `DELETE /api/clientes/{id}`; `GET`, `POST /api/clientes/{clienteId}/sedes`; `GET`, `PUT`, `DELETE /api/sedes/{id}` |
-| `com.fieldflow.catalogo` | `CategoriaController`, `CategoriaService`, entidades `Categoria` y `AtributoCategoria`, enum `TipoDato` | `GET`, `POST /api/categorias`; `GET`, `PUT`, `DELETE /api/categorias/{id}` |
+| `com.fieldflow.catalogo` | `CategoriaController`, `CategoriaService`, entidades `Categoria` y `AtributoCategoria`, enum `TipoDato`; `TipoServicioController`, `TipoServicioService`, entidad `TipoServicio` con sus ítems `ItemChecklist` en JSONB, enum `TipoRespuesta` | `GET`, `POST /api/categorias`; `GET`, `PUT`, `DELETE /api/categorias/{id}`; `GET`, `POST /api/tipos-servicio`; `GET`, `PUT`, `DELETE /api/tipos-servicio/{id}`; `POST /api/tipos-servicio/{id}/clonaciones` |
 | `com.fieldflow.comun` | errores, seguridad, paginación y configuración compartidas | — |
 | `com.fieldflow.equipos`, `ordenes`, `evidencia`, `sync` | solo `package-info.java` | ninguna todavía |
 
@@ -106,7 +106,7 @@ Reglas de diseño que ya se cumplen en el código:
 - **Controllers finos:** reciben, validan con Bean Validation (`@Valid`) y delegan al service.
 - **Errores de negocio:** el service lanza `NegocioException(status, codigo, mensaje)` con el código y el texto del issue; el controller no arma errores.
 - **Bajas lógicas:** `DELETE` marca `activo = false` (`darDeBaja()` en la entidad) y responde `204`, aunque ya estuviera dado de baja.
-- **Concurrencia en categorías:** editar o dar de baja una categoría la carga con bloqueo de escritura (`CategoriaRepository.buscarParaModificar`, `SELECT ... FOR UPDATE` con espera máxima de 5 segundos). La columna `version` (`@Version`) queda como respaldo.
+- **Concurrencia en categorías:** editar o dar de baja una categoría la carga con bloqueo de escritura (`CategoriaRepository.buscarParaModificar`, `SELECT ... FOR UPDATE` con espera máxima de 5 segundos). La columna `version` (`@Version`) queda como respaldo. Los tipos de servicio siguen el mismo criterio (`TipoServicioRepository.buscarParaModificar`, `409 TIPO_SERVICIO_OCUPADO`), y crear o clonar un tipo bloquea también su categoría con `CategoriaService.buscarParaModificar` para no chocar con una baja simultánea (`409 CATEGORIA_INACTIVA` o, si vence la espera, `409 CATEGORIA_OCUPADA`; ver el [ADR 0008](adr/0008-checklist-de-tipos-de-servicio-en-jsonb.md)).
 - **Configuración propia** con el prefijo `fieldflow` (`FieldflowProperties`): CORS, encabezado secreto de Cloudflare, JWT y administrador inicial.
 
 ## Frontend: organizado por funcionalidad
@@ -210,7 +210,7 @@ Todos los errores salen con la misma forma, `ErrorApi`:
 
 | Origen | Status y código |
 | --- | --- |
-| `NegocioException` lanzada por un service | el status y el código del issue (por ejemplo, `409 EMAIL_DUPLICADO`, `404 CLIENTE_NO_ENCONTRADO`) |
+| `NegocioException` lanzada por un service | el status y el código del issue (por ejemplo, `409 EMAIL_DUPLICADO`, `404 CLIENTE_NO_ENCONTRADO`). Puede traer `campos` cuando una regla de campo necesita datos guardados (por ejemplo, `400 VALIDACION` en `categoriaId` "La categoría no se puede cambiar.", CU-14) |
 | Bean Validation del cuerpo (`@Valid`) | `400 VALIDACION`, un mensaje por campo en `campos`; `mensaje` es el del primero |
 | Parámetro de ruta o consulta con tipo inválido | `400 VALIDACION` con el nombre del parámetro en `campos` |
 | Cuerpo ilegible | `400 VALIDACION` |
@@ -225,10 +225,10 @@ Los errores de la API los traduce `comun/error/ManejadorErrores`; los `401` y `4
 
 ## Paginación común
 
-Todas las listas (`/api/tecnicos`, `/api/clientes`, `/api/clientes/{clienteId}/sedes`, `/api/categorias`) usan `comun/paginacion`:
+Todas las listas (`/api/tecnicos`, `/api/clientes`, `/api/clientes/{clienteId}/sedes`, `/api/categorias`, `/api/tipos-servicio`) usan `comun/paginacion`:
 
 - **Pedido:** `PaginaRequest` recibe `?pagina=0&tamano=20` (esos son los valores por defecto). `pagina` no puede ser negativa y `tamano` va de 1 a 100; `PaginaEnRango` además rechaza una página cuyo desplazamiento no cabe en un `int`. Fuera de rango, `400 VALIDACION` con `campos.pagina` o `campos.tamano`.
-- **Filtros:** `activo` vale `true` por defecto en todas; `texto` (búsqueda sin mayúsculas) está en técnicos, clientes y categorías.
+- **Filtros:** `activo` vale `true` por defecto en todas; `texto` (búsqueda sin mayúsculas) está en técnicos, clientes, categorías y tipos de servicio; tipos de servicio además filtra por `categoriaId`.
 - **Respuesta:** `PaginaResponse` → `{ contenido, pagina, tamano, totalElementos, totalPaginas }`. En el frontend la tipa `api/paginacion.ts`, y `shared/paginacion/paginaEnRango.ts` vuelve a la última página válida si la actual quedó vacía (por ejemplo, después de una baja).
 
 ## Pendiente
@@ -240,7 +240,7 @@ Nada de esta sección existe todavía en el código. Se describe según los issu
 | Equipos de cada sede, con los datos de su categoría | CU-04 [#4](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/4) | paquete `equipos` |
 | Historial del equipo | CU-09 [#9](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/9) | paquete `equipos` |
 | Pantalla de categorías | CU-13 [#13](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/13) (el backend ya está) | `features/catalogo/` |
-| Tipos de servicio y checklists | CU-14 [#14](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/14) | paquete `catalogo`, `features/catalogo/` |
+| Pantalla de tipos de servicio y checklists | CU-14 [#14](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/14) (el backend ya está) | `features/catalogo/` |
 | Crear, asignar y consultar OT | CU-06 [#6](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/6), CU-07 [#7](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/7), CU-08 [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | paquete `ordenes`, `features/ordenes/` |
 | Mis OT y descarga al celular | CU-10 [#10](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/10) | paquetes `ordenes` y `sync`, `features/mis-ot/`, `sync/`, `db/` |
 | Ejecutar una OT sin conexión | CU-11 [#11](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/11) | `features/ejecucion/`, `db/`, `sync/` |

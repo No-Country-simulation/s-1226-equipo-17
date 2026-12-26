@@ -22,8 +22,9 @@ final class CategoriasDeEjemplo {
         return MAQUINARIA.equals(id) || CLIMATIZACION.equals(id);
     }
 
-    /** Borra todas las categorías (y sus datos) menos las de ejemplo. */
+    /** Borra todas las categorías (con sus datos y sus tipos de servicio, CU-14) menos las de ejemplo. */
     static void borrarLasDemas(JdbcTemplate jdbc) {
+        jdbc.update("delete from tipos_servicio where categoria_id not in (" + IDS + ")");
         jdbc.update("delete from atributos_categoria where categoria_id not in (" + IDS + ")");
         jdbc.update("delete from categorias where id not in (" + IDS + ")");
     }

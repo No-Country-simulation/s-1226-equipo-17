@@ -26,6 +26,7 @@ Cada ADR está en [adr/](adr/). El estado sale del campo `status` de cada archiv
 | [0005](adr/0005-trabajo-sin-conexion-con-indexeddb.md) | Trabajo sin conexión con IndexedDB (Dexie) y una cola de acciones | Vigente |
 | [0006](adr/0006-tests-de-pantalla-y-e2e.md) | Tests de pantalla con Testing Library y E2E con Playwright | Vigente |
 | [0007](adr/0007-fotos-subidas-al-backend.md) | Fotos subidas al backend, con el almacenamiento detrás de una interfaz (disco local y después R2) | Vigente |
+| [0008](adr/0008-checklist-de-tipos-de-servicio-en-jsonb.md) | Plantilla de checklist de los tipos de servicio en una lista JSONB | Vigente |
 
 Otras fuentes:
 

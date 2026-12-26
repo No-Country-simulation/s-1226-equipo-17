@@ -138,8 +138,12 @@ public class CategoriaService {
      * ("lock timeout") y Spring lanza {@link CannotAcquireLockException}: se responde 409 CATEGORIA_OCUPADA en lugar
      * de 500. El mensaje no está en el issue #13. Se registra un WARN con la excepción original para que la
      * contención sostenida se vea en los logs.
+     * <p>
+     * CU-14 S3: {@link TipoServicioService} también la usa al crear y al clonar un tipo de servicio, para que el alta
+     * y la baja de la categoría se esperen una a otra y el {@code activo} que se verifica sea el confirmado. Tiene que
+     * llamarse dentro de una transacción: el bloqueo dura hasta que termina.
      */
-    private Categoria buscarParaModificar(UUID id) {
+    Categoria buscarParaModificar(UUID id) {
         try {
             return categorias.buscarParaModificar(id).orElseThrow(CategoriaService::categoriaNoEncontrada);
         } catch (CannotAcquireLockException ex) {
@@ -161,8 +165,11 @@ public class CategoriaService {
         return new DefinicionAtributo(a.id(), a.nombre(), a.tipo(), a.unidad(), a.opciones(), a.obligatorio());
     }
 
-    /** Texto en minúsculas con % y _ escapados, para buscar "contiene" sin distinguir mayúsculas. */
-    private static String patron(String texto) {
+    /**
+     * Texto en minúsculas con % y _ escapados, para buscar "contiene" sin distinguir mayúsculas. También lo usa
+     * {@link TipoServicioService#listar} (CU-14).
+     */
+    static String patron(String texto) {
         if (texto == null || texto.isBlank()) {
             return "%";
         }

@@ -25,7 +25,7 @@ public class ManejadorErrores {
 
     @ExceptionHandler(NegocioException.class)
     ResponseEntity<ErrorApi> negocio(NegocioException ex) {
-        return ResponseEntity.status(ex.getStatus()).body(new ErrorApi(ex.getCodigo(), ex.getMessage()));
+        return ResponseEntity.status(ex.getStatus()).body(new ErrorApi(ex.getCodigo(), ex.getMessage(), ex.getCampos()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
