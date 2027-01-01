@@ -15,7 +15,7 @@ import { listarTecnicos } from '../tecnicos/tecnicosApi'
 import { SECCION_DE_CAMPO, separarErroresOrden, type Seccion } from './erroresOrden'
 import { aCrearOrdenRequest, esquemaOrden, FORMULARIO_VACIO, hoyEnBuenosAires, type DatosOrdenFormulario } from './esquemaOrden'
 import { crearOrden } from './ordenesApi'
-import type { EstadoOrdenes } from './OrdenesPage'
+import type { EstadoDetalleOrden } from './OrdenDetallePage'
 import { CONFIRMACION_SALIR, mensajeOrdenCreada } from './textosOrden'
 
 // Las listas del formulario piden la página más grande que acepta la API (CLAUDE.md: `tamano` entre 1 y 100).
@@ -93,8 +93,8 @@ function SeccionOrden({ numero, titulo, habilitada, resumen, onCambiar, cambiarD
 
 /**
  * Crear OT (CU-06): un formulario de una pantalla con tres secciones numeradas (dónde, qué hay que hacer, quién va).
- * Los botones de la sección 3 validan todo el formulario y crean la OT; al recibir 201 vuelve a Órdenes con
- * "OT {numero} creada." (el detalle, CU-08, todavía no existe). Salir antes de crearla pide confirmación.
+ * Los botones de la sección 3 validan todo el formulario y crean la OT; al recibir 201 abre su detalle (CU-08) con
+ * "OT {numero} creada.". Salir antes de crearla pide confirmación.
  */
 export function CrearOrdenPage() {
   const navigate = useNavigate()
@@ -214,8 +214,8 @@ export function CrearOrdenPage() {
         try {
           const orden = await crear.mutateAsync(aCrearOrdenRequest(valores, tecnicoId))
           creada.current = true
-          const estado: EstadoOrdenes = { aviso: mensajeOrdenCreada(orden.numero) }
-          navigate('/admin/ordenes', { state: estado })
+          const estado: EstadoDetalleOrden = { aviso: mensajeOrdenCreada(orden.numero) }
+          navigate(`/admin/ordenes/${encodeURIComponent(orden.id)}`, { state: estado })
         } catch (e) {
           const separados = separarErroresOrden(e)
           for (const [nombre, mensaje] of separados.campos) setError(nombre, { message: mensaje })

@@ -5,6 +5,7 @@
   --color-fondo: #ffffff;
   --color-borde: #111111;
   --color-suave: #5f5f5f;
+  --color-relleno: #e4e4e4; /* fondo gris claro (etiquetas, filas) */
   --color-error: #b00020; /* único color fuera de la escala de grises: errores (contraste 7:1 sobre blanco) */
   --espacio: 16px;
   --toque-minimo: 48px; /* uso con guantes */
@@ -27,3 +28,14 @@ button, input, select, textarea { font: inherit; min-height: var(--toque-minimo)
   border: 2px solid var(--color-error);
 }
 input[aria-invalid='true'] { border: 2px solid var(--color-error); }
+
+/* Estado de una OT (CU-08): el texto dice el estado; el relleno gris solo lo refuerza. */
+.etiqueta-estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid var(--color-borde);
+  white-space: nowrap;
+}
+.etiqueta-estado[data-estado='PENDIENTE'] { border-style: dashed; }
+.etiqueta-estado[data-estado='EN_EJECUCION'] { background: var(--color-relleno); }
+.etiqueta-estado[data-estado='FINALIZADA'] { background: var(--color-texto); color: var(--color-fondo); }

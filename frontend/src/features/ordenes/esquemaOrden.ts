@@ -33,7 +33,7 @@ export function hoyEnBuenosAires(ahora: Date = new Date()): string {
 }
 
 /** AAAA-MM-DD y una fecha que existe (2026-02-30 no). */
-function fechaValida(texto: string): boolean {
+export function fechaValida(texto: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) return false
   const [anio, mes, dia] = texto.split('-').map(Number)
   const fecha = new Date(Date.UTC(anio, mes - 1, dia))

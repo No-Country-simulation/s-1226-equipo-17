@@ -8,6 +8,7 @@ import { crearQueryClient } from '../../app/queryClient'
 import { rutas } from '../../app/router'
 import { paginar, parametros, simularApi, type Pedido, type RespuestaFalsa } from '../../test/apiFalsa'
 import { guardarSesion } from '../auth/sesion'
+import { ASIGNADA } from './ordenesDePrueba'
 
 // Criterios de aceptación de la pantalla de CU-06 (issue #6). "Hoy" es el 15/03/2026 en Buenos Aires.
 const AHORA = new Date('2026-03-15T15:00:00Z')
@@ -89,6 +90,9 @@ function servidor(alCrear?: (pedido: Pedido) => RespuestaFalsa | Promise<Respues
       return pagina(TIPOS.filter((t) => !p.get('categoriaId') || t.categoria.id === p.get('categoriaId')))
     }
     if (metodo === 'GET' && url.startsWith('/api/tecnicos?')) return pagina(TECNICOS)
+    // El listado de Órdenes y el detalle de la OT creada (CU-08).
+    if (metodo === 'GET' && url.startsWith('/api/ordenes?')) return pagina([])
+    if (metodo === 'GET' && url === '/api/ordenes/o-1') return { status: 200, cuerpo: ASIGNADA }
     if (metodo === 'POST' && url === '/api/ordenes') {
       return alCrear ? alCrear(pedido) : { status: 201, cuerpo: creada(pedido.cuerpo as Record<string, unknown>) }
     }
@@ -328,7 +332,7 @@ describe('Crear OT (CU-06, pantalla)', () => {
     expect(within(seccion1()).getByText('Frigorífico Sur · Planta Quilmes · COMP-014 · Compresor de tornillo')).toBeInTheDocument()
   })
 
-  it('"Dejar sin asignar" crea la OT sin tecnicoId, muestra "OT {numero} creada." y vuelve al listado de OT', async () => {
+  it('"Dejar sin asignar" crea la OT sin tecnicoId, muestra "OT {numero} creada." y abre su detalle', async () => {
     const { pedidos } = servidor()
     const usuario = userEvent.setup()
     const router = renderizarEn('/admin/ordenes/nueva')
@@ -338,7 +342,8 @@ describe('Crear OT (CU-06, pantalla)', () => {
     await usuario.click(within(seccion3()).getByRole('button', { name: 'Dejar sin asignar' }))
 
     expect(await screen.findByRole('status')).toHaveTextContent('OT 1042 creada.')
-    expect(router.state.location.pathname).toBe('/admin/ordenes')
+    expect(router.state.location.pathname).toBe('/admin/ordenes/o-1')
+    expect(await screen.findByRole('heading', { name: 'OT 1042', level: 1 })).toBeInTheDocument()
     expect(posts(pedidos)).toHaveLength(1)
     expect(posts(pedidos)[0].cuerpo).toEqual({
       equipoId: 'e-1',

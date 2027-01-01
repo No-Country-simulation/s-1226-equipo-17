@@ -6,6 +6,7 @@ import { TiposServicioPage } from '../features/catalogo/TiposServicioPage'
 import { ClientesPage } from '../features/clientes/ClientesPage'
 import { SedeDetallePage } from '../features/clientes/SedeDetallePage'
 import { CrearOrdenPage } from '../features/ordenes/CrearOrdenPage'
+import { OrdenDetallePage } from '../features/ordenes/OrdenDetallePage'
 import { OrdenesPage } from '../features/ordenes/OrdenesPage'
 import { TecnicosPage } from '../features/tecnicos/TecnicosPage'
 import { Pendiente } from '../shared/components/Pendiente'
@@ -28,6 +29,7 @@ export const rutas: RouteObject[] = [
       { index: true, element: <Navigate to="ordenes" replace /> },
       { path: 'ordenes', element: <OrdenesPage /> },
       { path: 'ordenes/nueva', element: <CrearOrdenPage /> },
+      { path: 'ordenes/:ordenId', element: <OrdenDetallePage /> },
       { path: 'clientes', element: <ClientesPage /> },
       { path: 'clientes/:clienteId', element: <ClienteDetallePage /> },
       { path: 'sedes/:sedeId', element: <SedeDetallePage /> },

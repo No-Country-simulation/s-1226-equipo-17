@@ -20,7 +20,8 @@ export class ApiError extends Error {
 
 const BASE = import.meta.env.VITE_API_URL ?? ''
 
-export async function api<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
+/** Pide a la API con el token de la sesión; si la respuesta no es 2xx, lanza un ApiError con el cuerpo de error. */
+async function pedir(ruta: string, opciones: RequestInit): Promise<Response> {
   const sesion = leerSesion()
   const headers = new Headers(opciones.headers)
   if (opciones.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
@@ -35,5 +36,15 @@ export async function api<T>(ruta: string, opciones: RequestInit = {}): Promise<
       error ?? { codigo: 'ERROR_INTERNO', mensaje: 'Ocurrió un error inesperado. Intenta nuevamente.' },
     )
   }
+  return respuesta
+}
+
+export async function api<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
+  const respuesta = await pedir(ruta, opciones)
   return respuesta.status === 204 ? (undefined as T) : ((await respuesta.json()) as T)
+}
+
+/** Un archivo protegido (foto, nota de voz o firma de una OT, CU-08): `<img src>` no manda el token, así que se baja acá. */
+export async function apiArchivo(ruta: string): Promise<Blob> {
+  return (await pedir(ruta, {})).blob()
 }

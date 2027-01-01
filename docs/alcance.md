@@ -46,11 +46,11 @@ Estados: **hecho** (backend y pantalla mergeados en `main`), **en curso** (una p
 | CU-01 Iniciar y cerrar sesión | [#1](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/1) | Hecho | Backend [#21](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/21), pantalla [#22](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/22) |
 | CU-02 Gestionar clientes | [#2](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/2) | Hecho | Backend [#27](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/27), pantalla [#28](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/28) |
 | CU-03 Gestionar sedes | [#3](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/3) | Hecho | Backend [#25](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/25), pantalla [#26](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/26) |
-| CU-04 Gestionar equipos | [#4](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/4) | Pendiente | — |
+| CU-04 Gestionar equipos | [#4](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/4) | Hecho | Backend [#38](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/38), pantalla [#39](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/39) |
 | CU-05 Gestionar técnicos | [#5](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/5) | Hecho | Backend [#23](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/23), pantalla [#24](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/24) |
 | CU-06 Crear una OT | [#6](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/6) | Hecho | Backend [#40](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/40), pantalla [#41](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/41), bajas con OT abiertas y bloqueos [#42](https://github.com/No-Country-simulation/s-1226-equipo-17/pull/42) |
 | CU-07 Asignar o reasignar técnico | [#7](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/7) | Pendiente | — |
-| CU-08 Consultar OT | [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | Pendiente | — |
+| CU-08 Consultar OT | [#8](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/8) | En curso: PR pendiente | Pantallas en la rama `feature/cu-08-pantallas` |
 | CU-09 Consultar el historial de un equipo | [#9](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/9) | Pendiente | — |
 | CU-10 Ver y descargar Mis OT | [#10](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/10) | Pendiente | — |
 | CU-11 Ejecutar una OT | [#11](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/11) | Pendiente | — |
@@ -59,7 +59,7 @@ Estados: **hecho** (backend y pantalla mergeados en `main`), **en curso** (una p
 | CU-14 Gestionar tipos de servicio y checklists | [#14](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/14) | Pendiente | — |
 | CU-15 a CU-18 | [#17](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/17) a [#20](https://github.com/No-Country-simulation/s-1226-equipo-17/issues/20) | Propuesta | — |
 
-En la app, las secciones que todavía no existen muestran una pantalla "pendiente" con su CU: el listado de Órdenes de trabajo (CU-07, CU-08; la pantalla ya tiene "Nueva OT", CU-06) y Configuración (CU-13, CU-14) en `/admin`, y Mis OT (CU-10, CU-12) y Ejecutar OT (CU-11) en `/tecnico` (`frontend/src/app/router.tsx`).
+En la app, las secciones que todavía no existen muestran una pantalla "pendiente" con su CU: el historial del equipo (CU-09) y Configuración (CU-13, CU-14) en `/admin`, y Mis OT (CU-10, CU-12) y Ejecutar OT (CU-11) en `/tecnico` (`frontend/src/app/router.tsx`).
 
 Trabajo que no es un caso de uso:
 
